@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.1 — 2026-12-22
+
+- On a Mac, the app checks for local network access when it starts and asks for it if it
+  is missing. If it was refused, a reminder says where to turn it on.
+- The desktop app is built against Tauri 2.12.7. The map is unchanged.
+
 ## 1.4.0 — 2026-10-16
 
 **A box with no mixer map is no longer called a simulator.** An Aquilon RS4 on firmware
