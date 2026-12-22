@@ -144,6 +144,14 @@ async fn read_vpu(ip: String, device: String) -> Result<Value, String> {
 pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
+        .setup(|_| {
+            // Does nothing on iOS or Android.
+            permissions::check_at_launch(&[permissions::Request::new(
+                permissions::Permission::LocalNetwork,
+                "Without it, Aquilon VPU Map cannot reach any processor and the map stays empty.",
+            )]);
+            Ok(())
+        })
         .invoke_handler(tauri::generate_handler![read_vpu])
         .run(tauri::generate_context!())
         .expect("error while running aquilon-vpu-map");

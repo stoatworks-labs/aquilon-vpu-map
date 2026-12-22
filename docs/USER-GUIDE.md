@@ -51,6 +51,10 @@ rather than bundling a browser.
 > The macOS builds are signed and notarised and open normally. The Windows builds are unsigned, so
 > SmartScreen warns once.
 
+On a Mac, the app asks for local network access when it first opens: allow it, or it cannot reach
+the processor. If you said no, turn it back on in **System Settings → Privacy & Security → Local
+Network**.
+
 Or run the server with `npm start` and open <http://localhost:8531>.
 
 It's the same UI either way; the only difference is how it reaches the switcher. On the desktop,
